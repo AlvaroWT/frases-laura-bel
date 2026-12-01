@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Frases de Laura Bel</title>
+<meta name="description" content="Una frase de Laura Bel para cada día, y frases para lo que necesitás.">
+<meta name="theme-color" content="#f7e6dc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16111f" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Laura Bel">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  sereno, devocional, íntimo: pocas tintas, mucho aire
+   IDEA   una lámina de manuscrito sufí: la frase del día como página iluminada con filete de oro
+   PICTURE la tarjeta del día, grande, con roseta de ocho puntas y luz de amanecer detrás
+   COLOUR fondo rosa de amanecer, tinta ciruela profunda, oro viejo, turquesa como apoyo; de noche, añil con oro
+   TYPE   Cormorant Garamond para las frases, Mulish para la interfaz
+   LAYOUT arriba título modesto, la tarjeta ocupa la pantalla; abajo pestañas fijas (Hoy, Necesito, Explorar, Guardadas) */
+:root{color-scheme:light dark;
+--bg:light-dark(#f7e6dc,#16111f);--sky:light-dark(#fbefe6,#211a2e);--card:light-dark(#fffaf4,#241c31);
+--ink:light-dark(#2e1b26,#f3e9dc);--soft:light-dark(#6d5560,#bfb0c4);--gold:light-dark(#a3742a,#d9b064);
+--tq:light-dark(#2c7c82,#7cc6c9);--line:light-dark(#e8cfbf,#3a2f48);--chip:light-dark(#fff3ea,#2b2238)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Mulish,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--tq);outline-offset:2px}
+.app{max-width:760px;margin:0 auto;min-height:100%;padding:calc(20px + env(safe-area-inset-top,0px)) max(16px,4vw) 110px}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+h1{font:600 clamp(30px,6vw,40px)/1.05 "Cormorant Garamond",Georgia,serif;letter-spacing:-.01em;margin:0}
+.sub{color:var(--soft);font-size:14px}
+h2{font:600 30px/1.1 "Cormorant Garamond",Georgia,serif;margin:4px 0 6px}
+.lead{color:var(--soft);margin:0 0 18px}
+.view{display:none}.view.on{display:block}
+.sheet{position:relative;background:radial-gradient(120% 70% at 50% 0%,color-mix(in srgb,var(--gold) 22%,var(--sky)),var(--card) 62%);border:1px solid var(--line);border-radius:18px;padding:30px clamp(20px,5vw,46px) 22px;box-shadow:0 1px 0 var(--line)}
+.sheet::before{content:"";position:absolute;inset:8px;border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);border-radius:12px;pointer-events:none}
+.rose{display:block;width:64px;height:64px;margin:0 auto 14px;color:var(--gold)}
+.meta{text-align:center;color:var(--soft);font-size:14px;margin-bottom:16px}
+.meta b{color:var(--tq);font-weight:700}
+.txt{font:500 clamp(20px,3.4vw,24px)/1.45 "Cormorant Garamond",Georgia,serif;white-space:pre-line;overflow-wrap:break-word}
+.txt.small{font-size:19px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;justify-content:center}
+.tag{font-size:13px;border:1px solid var(--line);background:var(--chip);border-radius:99px;padding:3px 10px;color:var(--soft)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+.btn{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:15px}
+.btn.main{background:var(--gold);border-color:var(--gold);color:#fffaf2}
+.btn[aria-pressed=true]{color:var(--gold);border-color:var(--gold)}
+.needs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.need{min-height:64px;text-align:left;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card)}
+.need b{display:block;font:600 21px/1.1 "Cormorant Garamond",Georgia,serif}
+.need span{font-size:13px;color:var(--soft)}
+.need.on{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.list{display:grid;gap:12px;margin-top:16px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.item .meta{text-align:left;margin-bottom:8px}
+.item .acts{justify-content:flex-start;margin-top:10px}
+.item .btn{min-height:40px;font-size:14px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.search{flex:1 1 220px;min-height:46px;font-size:16px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:40px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--chip);font-size:14px}
+.seg button.on{background:var(--tq);border-color:var(--tq);color:#fff}
+.count{color:var(--soft);font-size:14px;margin:6px 0 0}
+.empty{color:var(--soft);text-align:center;padding:30px 10px}
+.more{display:block;margin:16px auto 0}
+nav{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}
+nav div{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+nav a{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:50px;justify-content:center;border-radius:12px;text-decoration:none;color:var(--soft);font-size:13px;font-weight:600}
+nav a svg{width:22px;height:22px}
+nav a.on{color:var(--gold);background:var(--chip)}
+.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:99px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.on{opacity:1}
+mark{background:color-mix(in srgb,var(--gold) 30%,transparent);color:inherit;border-radius:3px}
+@media(prefers-reduced-motion:no-preference){.sheet.fresh{animation:rise .5s ease-out}@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><h1>Frases de Laura Bel</h1><span class="sub" id="sub">Cargando frases…</span></header>
+
+<section class="view" id="v-hoy">
+  <article class="sheet" id="today"><p class="empty">Cargando la frase del día…</p></article>
+</section>
+
+<section class="view" id="v-necesito">
+  <h2>¿Qué necesitás hoy?</h2>
+  <p class="lead">Elegí lo que estás buscando y te muestro las frases de Laura que hablan de eso.</p>
+  <div class="needs" id="needs"></div>
+  <div id="needOut"></div>
+</section>
+
+<section class="view" id="v-explorar">
+  <h2>Explorar</h2>
+  <div class="bar"><input class="search" id="q" type="search" placeholder="Buscar una palabra: luz, humildad, camino…" autocomplete="off"></div>
+  <div class="seg" id="books"></div>
+  <p class="count" id="count"></p>
+  <div class="list" id="results"></div>
+  <button class="btn more" id="more" hidden>Ver más</button>
+</section>
+
+<section class="view" id="v-guardadas">
+  <h2>Tus frases guardadas</h2>
+  <p class="lead">Las frases que marcás con ♡ quedan acá, en este dispositivo.</p>
+  <div class="list" id="favs"></div>
+</section>
+</div>
+
+<nav><div>
+  <a href="#hoy" data-v="hoy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="13" r="4"/><path d="M12 3v3M4.5 7.5l2 2M19.5 7.5l-2 2M3 17h18M6 20h12"/></svg>Hoy</a>
+  <a href="#necesito" data-v="necesito"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Necesito</a>
+  <a href="#explorar" data-v="explorar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg>Explorar</a>
+  <a href="#guardadas" data-v="guardadas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Guardadas</a>
+</div></nav>
+<div class="toast" id="toast" role="status"></div>
+
+<svg width="0" height="0" style="position:absolute"><defs><symbol id="rose" viewBox="-50 -50 100 100"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle r="46"/><circle r="9"/><g id="pet"><circle cx="0" cy="-24" r="17"/></g><use href="#pet" transform="rotate(45)"/><use href="#pet" transform="rotate(90)"/><use href="#pet" transform="rotate(135)"/><use href="#pet" transform="rotate(180)"/><use href="#pet" transform="rotate(225)"/><use href="#pet" transform="rotate(270)"/><use href="#pet" transform="rotate(315)"/><rect x="-13" y="-13" width="26" height="26"/><rect x="-13" y="-13" width="26" height="26" transform="rotate(45)"/></g></symbol></defs></svg>
+
+<script>
+{
+const NEEDS=[
+ ['Autoestima','valorarte y aceptarte'],['Calma','paz y quietud'],['Coraje','frente al miedo'],['Consuelo','en el dolor'],
+ ['Esperanza','un nuevo amanecer'],['Amor','el amor que todo lo une'],['Gratitud','dar gracias'],['Humildad','soltar el ego'],
+ ['Paciencia','paso a paso'],['Perdón','compasión y misericordia'],['Propósito','el camino'],['Fe y entrega','confiar'],
+ ['Alegría','risa y danza'],['Oración','silencio y plegaria'],['Libertad','desapego'],['Sabiduría','conocimiento'],['Unidad','el Amado']];
+const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const fecha=d=>{const [y,m,dd]=d.split('-').map(Number);return `${dd} de ${MES[m-1]} de ${y}`};
+let F=[],favs=new Set(),book='Todas',need=null,shown=30,todayIdx=0;
+try{favs=new Set(JSON.parse(localStorage.getItem('lb-favs')||'[]'))}catch(e){}
+const saveFavs=()=>{try{localStorage.setItem('lb-favs',JSON.stringify([...favs]))}catch(e){}};
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),1800)};
+const rose='<svg class="rose" aria-hidden="true"><use href="#rose"/></svg>';
+const metaH=(f,i)=>`<div class="meta"><b>${esc(f.b)}</b> · ${esc(f.c)} · ${fecha(f.d)}</div>`;
+const actsH=i=>`<div class="acts"><button class="btn" data-act="fav" data-i="${i}" aria-pressed="${favs.has(i)}">${favs.has(i)?'♥ Guardada':'♡ Guardar'}</button><button class="btn" data-act="copy" data-i="${i}">Copiar</button></div>`;
+const hl=(t,q)=>{if(!q)return esc(t);const n=norm(t),k=norm(q);let out='',p=0,i;while((i=n.indexOf(k,p))>-1){out+=esc(t.slice(p,i))+'<mark>'+esc(t.slice(i,i+k.length))+'</mark>';p=i+k.length}return out+esc(t.slice(p))};
+const itemH=(i,q)=>{const f=F[i];return `<article class="item">${metaH(f)}<div class="txt small">${hl(f.t,q)}</div>${actsH(i)}</article>`};
+function dayIndex(){const d=new Date();const k=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5;let s=(k*2654435761)>>>0;return s%F.length}
+function renderToday(i,fresh){
+  todayIdx=i;const f=F[i];const el=$('today');
+  const tags=Object.keys(f.n).map(k=>`<span class="tag">${esc(k)}</span>`).join('');
+  el.innerHTML=`${rose}${metaH(f)}<div class="txt">${esc(f.t)}</div>${tags?`<div class="tags">${tags}</div>`:''}
+  <div class="acts"><button class="btn main" data-act="random">Otra frase</button><button class="btn" data-act="fav" data-i="${i}" aria-pressed="${favs.has(i)}">${favs.has(i)?'♥ Guardada':'♡ Guardar'}</button><button class="btn" data-act="copy" data-i="${i}">Copiar</button>${i!==dayIndex()?'<button class="btn" data-act="back">Volver a la de hoy</button>':''}</div>`;
+  if(fresh){el.classList.remove('fresh');void el.offsetWidth;el.classList.add('fresh')}
+}
+function renderNeeds(){
+  $('needs').innerHTML=NEEDS.map(([k,d])=>{const n=F.filter(f=>f.n[k]).length;return `<button class="need${need===k?' on':''}" data-need="${esc(k)}"><b>${esc(k)}</b><span>${esc(d)} · ${n}</span></button>`}).join('');
+  if(!need){$('needOut').innerHTML='';return}
+  const ids=F.map((f,i)=>i).filter(i=>F[i].n[need]).sort((a,b)=>F[b].n[need]-F[a].n[need]||F[b].d.localeCompare(F[a].d));
+  $('needOut').innerHTML=`<div class="bar" style="margin-top:22px"><h2 style="margin:0;flex:1">${esc(need)}</h2><button class="btn main" data-act="needrand">Una al azar</button></div><p class="count">${ids.length} frases, las más cercanas primero</p><div class="list">${ids.map(i=>itemH(i)).join('')}</div>`;
+}
+function renderExplore(){
+  const q=$('q').value.trim();
+  $('books').innerHTML=['Todas','Frases de cada día','30 Pájaros'].map(b=>`<button class="${b===book?'on':''}" data-book="${esc(b)}">${esc(b)}</button>`).join('');
+  let ids=F.map((f,i)=>i).filter(i=>book==='Todas'||F[i].b===book);
+  if(q){const k=norm(q);ids=ids.filter(i=>norm(F[i].t).includes(k))}
+  ids.reverse();
+  $('count').textContent=ids.length?`${ids.length} frase${ids.length>1?'s':''}${q?` con “${q}”`:''}`:'';
+  $('results').innerHTML=ids.length?ids.slice(0,shown).map(i=>itemH(i,q)).join(''):'<p class="empty">No encontré frases con esa palabra. Probá con otra.</p>';
+  $('more').hidden=ids.length<=shown;
+}
+function renderFavs(){
+  const ids=[...favs].filter(i=>F[i]).sort((a,b)=>F[b].d.localeCompare(F[a].d));
+  $('favs').innerHTML=ids.length?ids.map(i=>itemH(i)).join(''):'<p class="empty">Todavía no guardaste ninguna. Tocá ♡ Guardar en una frase y la vas a encontrar acá.</p>';
+}
+const VIEWS=['hoy','necesito','explorar','guardadas'];
+function route(){
+  const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'hoy';
+  VIEWS.forEach(x=>$('v-'+x).classList.toggle('on',x===v));
+  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
+  if(!F.length)return;
+  if(v==='guardadas')renderFavs();
+  if(v==='necesito')renderNeeds();
+  if(v==='explorar')renderExplore();
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const i=+b.dataset.i;
+  if(b.dataset.act==='random'){let r;do{r=Math.floor(Math.random()*F.length)}while(r===todayIdx&&F.length>1);renderToday(r,true)}
+  else if(b.dataset.act==='back')renderToday(dayIndex(),true);
+  else if(b.dataset.act==='fav'){favs.has(i)?favs.delete(i):favs.add(i);saveFavs();const on=favs.has(i);document.querySelectorAll(`[data-act=fav][data-i="${i}"]`).forEach(x=>{x.setAttribute('aria-pressed',on);x.textContent=on?'♥ Guardada':'♡ Guardar'});toast(on?'Guardada':'Quitada de guardadas');if(location.hash==='#guardadas')renderFavs()}
+  else if(b.dataset.act==='copy'){const f=F[i];const txt=`${f.t}\n\n— Laura Bel, ${f.c} (${fecha(f.d)})`;navigator.clipboard?.writeText(txt).then(()=>toast('Frase copiada'),()=>toast('No se pudo copiar'))??toast('No se pudo copiar')}
+  else if(b.dataset.need!==undefined){need=need===b.dataset.need?null:b.dataset.need;renderNeeds();if(need)$('needOut').scrollIntoView({behavior:'smooth',block:'start'})}
+  else if(b.dataset.act==='needrand'){const ids=F.map((f,k)=>k).filter(k=>F[k].n[need]);renderToday(ids[Math.floor(Math.random()*ids.length)],true);location.hash='hoy'}
+  else if(b.dataset.book){book=b.dataset.book;shown=30;renderExplore()}
+  else if(b.id==='more'){shown+=30;renderExplore()}
+});
+$('q').addEventListener('input',()=>{shown=30;renderExplore()});
+window.addEventListener('hashchange',route);
+route();
+fetch('frases.json').then(r=>r.json()).then(d=>{
+  F=d;$('sub').textContent=`${F.length} frases · 2025–2026`;
+  renderToday(dayIndex(),false);route();
+}).catch(()=>{$('today').innerHTML='<p class="empty">No pude cargar las frases. Recargá la página.</p>'});
+if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+}
+</script>
+</body>
+</html>
